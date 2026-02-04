@@ -16,10 +16,12 @@ export async function registerRoutes(
       const lead = await storage.createLead(data);
       
       try {
+        console.log("Attempting to send email via Resend to sally014701@g.skku.edu");
         const { client, fromEmail } = await getUncachableResendClient();
+        console.log("Resend client initialized with fromEmail:", fromEmail);
         
-        await client.emails.send({
-          from: `TeamMatch <${fromEmail}>`,
+        const emailResult = await client.emails.send({
+          from: `TeamMatch <onboarding@resend.dev>`,
           to: "sally014701@g.skku.edu",
           subject: `[새 신청] ${data.name}님이 팀매치에 관심을 보였습니다.`,
           html: `
@@ -29,9 +31,9 @@ export async function registerRoutes(
             <p>신청 시간: ${new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })}</p>
           `,
         });
+        console.log("Resend send result:", emailResult);
       } catch (emailErr) {
         console.error("Failed to send email via Resend:", emailErr);
-        // We still return 201 because the lead was saved to DB
       }
 
       res.status(201).json(lead);
