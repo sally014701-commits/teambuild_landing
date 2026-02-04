@@ -615,14 +615,16 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
                 </div>
               </div>
 
-              <Button
+              <a
                 data-testid="button-cta-solution"
-                onClick={onOpenModal}
-                className="h-11 rounded-full bg-black px-6 text-white shadow-sm hover:bg-black/90"
+                href="https://jongwyi.github.io/who-to-v2/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-11 rounded-full bg-black px-6 text-white shadow-sm hover:bg-black/90 inline-flex items-center justify-center"
               >
                 팀 추천 받아보기
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
+              </a>
             </div>
           </GlassCard>
         </div>
