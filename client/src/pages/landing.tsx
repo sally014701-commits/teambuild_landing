@@ -318,7 +318,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                   onClick={onOpenModal}
                   className="h-12 rounded-full bg-[#1d1d1f] px-8 text-white shadow-sm hover:bg-[#1d1d1f]/90 text-lg transition-all hover:scale-105 active:scale-95"
                 >
-                  who2meet으로 시작하기
+                  who2meet 런칭 알림 받기
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </div>
