@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Check,
@@ -10,10 +10,19 @@ import {
   BadgeCheck,
   Split,
   Shapes,
+  X,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { insertLeadSchema, type InsertLead } from "@shared/schema";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import refPattern from "@assets/KakaoTalk_20260204_141709767_1770187114538.png";
 
 const quotes = [
@@ -51,6 +60,110 @@ function cx(...classes: Array<string | false | null | undefined>) {
 
 function Container({ children }: { children: React.ReactNode }) {
   return <div className="mx-auto w-full max-w-6xl px-6">{children}</div>;
+}
+
+function LeadModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const { toast } = useToast();
+  const form = useForm<InsertLead>({
+    resolver: zodResolver(insertLeadSchema),
+    defaultValues: { name: "", email: "" },
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (data: InsertLead) => {
+      await apiRequest("POST", "/api/leads", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "신청 완료!",
+        description: "관심을 가져주셔서 감사합니다. 곧 연락드릴게요.",
+      });
+      form.reset();
+      onClose();
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "오류 발생",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+          />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 10 }}
+            className="glass-strong noise relative w-full max-w-md overflow-hidden rounded-[28px] border-white/40 bg-white/75 p-8 shadow-2xl"
+          >
+            <button
+              onClick={onClose}
+              className="absolute top-6 right-6 text-black/40 hover:text-black"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <div className="mb-6">
+              <h3 className="text-2xl font-semibold text-black">팀매치 시작하기</h3>
+              <p className="mt-2 text-sm text-black/60">
+                이름과 이메일을 남겨주시면 서비스 런칭 시 가장 먼저 알려드려요.
+              </p>
+            </div>
+            <form
+              onSubmit={form.handleSubmit((data) => mutation.mutate(data))}
+              className="space-y-4"
+            >
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-black/60 ml-1">이름</label>
+                <Input
+                  {...form.register("name")}
+                  placeholder="이름을 입력해주세요"
+                  className="rounded-2xl border-black/10 bg-white/50 focus:border-black/20 focus:ring-0"
+                />
+                {form.formState.errors.name && (
+                  <p className="text-[11px] text-destructive ml-1">
+                    {form.formState.errors.name.message}
+                  </p>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-black/60 ml-1">이메일</label>
+                <Input
+                  {...form.register("email")}
+                  placeholder="example@email.com"
+                  className="rounded-2xl border-black/10 bg-white/50 focus:border-black/20 focus:ring-0"
+                />
+                {form.formState.errors.email && (
+                  <p className="text-[11px] text-destructive ml-1">
+                    {form.formState.errors.email.message}
+                  </p>
+                )}
+              </div>
+              <Button
+                disabled={mutation.isPending}
+                className="w-full mt-4 h-12 rounded-2xl bg-black text-white shadow-sm hover:bg-black/90 disabled:opacity-70"
+              >
+                {mutation.isPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                ) : null}
+                신청하기
+              </Button>
+            </form>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
 }
 
 function GlassCard({
@@ -105,7 +218,7 @@ function Pill({
   );
 }
 
-function Nav() {
+function Nav({ onOpenModal }: { onOpenModal: () => void }) {
   return (
     <div className="sticky top-0 z-40 border-b border-black/5 bg-white/70 backdrop-blur-xl">
       <Container>
@@ -154,6 +267,7 @@ function Nav() {
           <div className="flex items-center gap-2">
             <Button
               data-testid="button-cta-top"
+              onClick={onOpenModal}
               className="rounded-full bg-black px-4 text-white shadow-sm hover:bg-black/90"
             >
               데모 보기
@@ -166,7 +280,7 @@ function Nav() {
   );
 }
 
-function Hero() {
+function Hero({ onOpenModal }: { onOpenModal: () => void }) {
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="soft-glow">
@@ -194,7 +308,7 @@ function Hero() {
               <div className="flex flex-wrap items-center gap-2">
                 <Badge
                   data-testid="badge-tagline"
-                  className="glass rounded-full border-black/10 bg-white/50 px-3 py-1 text-xs font-semibold text-black/70"
+                  className="glass rounded-full border-black/10 bg-white/50 px-3 py-1 text-xs font-semibold text-black/65"
                 >
                   랜덤 매칭의 반대편
                 </Badge>
@@ -230,6 +344,7 @@ function Hero() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Button
                   data-testid="button-cta-hero"
+                  onClick={onOpenModal}
                   className="h-11 rounded-full bg-black px-6 text-white shadow-sm hover:bg-black/90"
                 >
                   팀매치로 시작하기
@@ -481,7 +596,7 @@ function Problem() {
   );
 }
 
-function Solution() {
+function Solution({ onOpenModal }: { onOpenModal: () => void }) {
   const [firstRole, setFirstRole] = useState("기획");
   const [secondRole, setSecondRole] = useState("디자인");
   const [selected, setSelected] = useState<string[]>(["AI", "교육", "디자인"]);
@@ -697,6 +812,7 @@ function Solution() {
 
               <Button
                 data-testid="button-cta-solution"
+                onClick={onOpenModal}
                 className="h-11 rounded-full bg-black px-6 text-white shadow-sm hover:bg-black/90"
               >
                 팀 추천 받아보기
@@ -710,7 +826,7 @@ function Solution() {
   );
 }
 
-function Effect() {
+function Effect({ onOpenModal }: { onOpenModal: () => void }) {
   const effects = [
     {
       title: "역할 분배의 균등",
@@ -830,6 +946,7 @@ function Effect() {
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Button
                     data-testid="button-cta-bottom"
+                    onClick={onOpenModal}
                     className="h-11 rounded-full bg-black px-6 text-white shadow-sm hover:bg-black/90"
                   >
                     지금 시작하기
@@ -926,16 +1043,19 @@ function Footer() {
 }
 
 export default function Landing() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <div data-testid="page-landing" className="min-h-dvh bg-white">
-      <Nav />
+      <Nav onOpenModal={() => setIsModalOpen(true)} />
       <main>
-        <Hero />
+        <Hero onOpenModal={() => setIsModalOpen(true)} />
         <Problem />
-        <Solution />
-        <Effect />
+        <Solution onOpenModal={() => setIsModalOpen(true)} />
+        <Effect onOpenModal={() => setIsModalOpen(true)} />
       </main>
       <Footer />
+      <LeadModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </div>
   );
 }
