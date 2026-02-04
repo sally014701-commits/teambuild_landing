@@ -380,6 +380,21 @@ function Problem() {
                </p>
              </motion.div>
           </div>
+
+          <div className="mt-20 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="inline-block"
+            >
+              <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-[#1d1d1f] leading-tight">
+                팀플 실패의 원인은<br />
+                <span className="text-[#86868b]">‘사람’</span>이 아니라<br />
+                <span className="bg-gradient-to-r from-[#ff9a9e] to-[#fecfef] bg-clip-text text-transparent">‘랜덤 매칭 방식’</span>입니다
+              </h3>
+            </motion.div>
+          </div>
         </div>
       </Container>
     </section>
