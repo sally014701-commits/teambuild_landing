@@ -41,3 +41,8 @@ waitForPort = 5000
 [agent]
 stack = "MOCKUP_JS"
 mockupState = "MOCKUP"
+
+[userenv]
+
+[userenv.shared]
+RESEND_API_KEY = "re_BPFntdSS_BShUpJt56gYk1rMSGdw81UKU"
