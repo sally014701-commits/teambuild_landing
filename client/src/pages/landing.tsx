@@ -310,7 +310,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                 className="mt-8 max-w-xl mx-auto text-pretty text-lg leading-relaxed text-[#86868b] md:text-xl"
               >
                 팀의 성패는 시작 단계에서 결정됩니다.<br />
-                who2meet은 가장 과학적인 방식으로 당신의 팀원을 찾아드립니다.
+                who2meet은 최적의 팀원과 함께 할 수 있도록 해줍니다.
               </p>
 
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center justify-center">
