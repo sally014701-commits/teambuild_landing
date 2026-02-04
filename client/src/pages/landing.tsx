@@ -280,6 +280,9 @@ function Nav({ onOpenModal }: { onOpenModal: () => void }) {
   );
 }
 
+import studentImg from "@/assets/student-3d.png";
+import cursorImg from "@/assets/cursor-3d.png";
+
 function Hero({ onOpenModal }: { onOpenModal: () => void }) {
   return (
     <section id="top" className="relative overflow-hidden">
@@ -291,13 +294,23 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+              className="relative"
             >
               <h1
                 data-testid="text-hero-title"
-                className="text-balance text-5xl font-semibold tracking-tight text-[#1d1d1f] md:text-7xl"
+                className="text-balance text-5xl font-semibold tracking-tight text-[#1d1d1f] md:text-7xl relative inline-block"
                 style={{ letterSpacing: "-0.04em", lineHeight: "1.1" }}
               >
-                클릭 한번으로,<br />
+                클릭 한번으로,
+                <motion.img 
+                  src={cursorImg}
+                  alt="Cursor"
+                  initial={{ x: 20, y: 20, opacity: 0 }}
+                  animate={{ x: 0, y: 0, opacity: 1 }}
+                  transition={{ delay: 0.8, duration: 0.5 }}
+                  className="absolute -top-4 -right-12 w-12 h-12 md:w-16 md:h-16 pointer-events-none"
+                />
+                <br />
                 성공하는 팀을 만듭니다
               </h1>
 
@@ -326,8 +339,6 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
     </section>
   );
 }
-
-import studentImg from "@/assets/student-3d.png";
 
 function Problem() {
   return (

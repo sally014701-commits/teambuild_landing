@@ -74,14 +74,14 @@
 
   --radius: 14px;
 
-  --glass-bg: 255 100% 100% / 0.65;
-  --glass-border: 255 100% 100% / 0.45;
-  --glass-shadow: 280 100% 90% / 0.25;
+  --glass-bg: 255 100% 100% / 0.6;
+  --glass-border: 255 100% 100% / 0.4;
+  --glass-shadow: 280 100% 92% / 0.2;
 
-  --glow-pink: 330 100% 92% / 0.5;
-  --glow-blue: 210 100% 92% / 0.5;
-  --glow-violet: 270 100% 92% / 0.5;
-  --glow-amber: 40 100% 92% / 0.4;
+  --glow-pink: 335 100% 94% / 0.6;
+  --glow-blue: 205 100% 94% / 0.6;
+  --glow-violet: 275 100% 94% / 0.6;
+  --glow-amber: 45 100% 94% / 0.5;
 
   --button-outline: rgba(0, 0, 0, 0.10);
   --badge-outline: rgba(0, 0, 0, 0.05);
