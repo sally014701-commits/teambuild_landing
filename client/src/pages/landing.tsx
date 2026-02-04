@@ -300,7 +300,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                 className="text-balance text-5xl font-semibold tracking-tight text-[#1d1d1f] md:text-7xl relative inline-block"
                 style={{ letterSpacing: "-0.04em", lineHeight: "1.1" }}
               >
-                <span className="bg-gradient-to-r from-[#ffafbd] via-[#c9ffbf] to-[#a8edea] bg-clip-text text-transparent">클릭 한번</span>으로,
+                클릭 한번으로,
                 <br />
                 <span className="bg-gradient-to-r from-[#e0c3fc] to-[#8ec5fc] bg-clip-text text-transparent">성공하는 팀</span>을 만듭니다
               </h1>
