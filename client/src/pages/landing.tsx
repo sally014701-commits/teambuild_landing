@@ -313,13 +313,22 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
               </p>
 
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center justify-center">
+                <a
+                  data-testid="link-demo-external"
+                  href="https://jongwyi.github.io/who-to-v2/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-12 rounded-full bg-[#1d1d1f] px-8 text-white shadow-sm hover:bg-[#1d1d1f]/90 text-lg transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center"
+                >
+                  who2meet 지금 무료로 체험하기
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </a>
                 <Button
                   data-testid="button-cta-hero"
                   onClick={onOpenModal}
-                  className="h-12 rounded-full bg-[#1d1d1f] px-8 text-white shadow-sm hover:bg-[#1d1d1f]/90 text-lg transition-all hover:scale-105 active:scale-95"
+                  className="h-12 rounded-full border border-[#1d1d1f]/10 bg-white/60 px-8 text-[#1d1d1f] shadow-sm hover:bg-white/80 text-lg transition-all hover:scale-105 active:scale-95"
                 >
                   who2meet 런칭 알림 받기
-                  <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </div>
             </motion.div>
