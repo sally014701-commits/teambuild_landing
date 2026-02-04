@@ -220,21 +220,21 @@ function Pill({
 
 function Nav({ onOpenModal }: { onOpenModal: () => void }) {
   return (
-    <div className="sticky top-0 z-40 border-b border-black/5 bg-white/70 backdrop-blur-xl">
+    <div className="sticky top-0 z-40 border-b border-white/20 bg-white/60 backdrop-blur-2xl">
       <Container>
         <div className="flex h-16 items-center justify-between">
           <a
             data-testid="link-home"
             href="#top"
-            className="inline-flex items-center gap-2 font-semibold tracking-tight text-black"
+            className="inline-flex items-center gap-2 font-semibold tracking-tight text-[#1d1d1f]"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-xl border border-black/10 bg-white/70 shadow-sm">
-              <Sparkles className="h-4 w-4" strokeWidth={2.2} />
+            <span className="grid h-8 w-8 place-items-center rounded-xl border border-white/40 bg-white/80 shadow-sm">
+              <Sparkles className="h-4 w-4 text-[#1d1d1f]" strokeWidth={2.2} />
             </span>
             who2meet
             <Badge
               data-testid="badge-alpha"
-              className="ml-2 rounded-full border border-black/10 bg-white/60 px-2 py-0.5 text-[11px] font-semibold text-black/70"
+              className="ml-2 rounded-full border border-white/40 bg-white/60 px-2 py-0.5 text-[11px] font-semibold text-[#86868b]"
             >
               alpha
             </Badge>
@@ -244,21 +244,21 @@ function Nav({ onOpenModal }: { onOpenModal: () => void }) {
             <a
               data-testid="link-problem"
               href="#problem"
-              className="rounded-full px-3 py-2 text-sm text-black/70 transition hover:bg-black/5 hover:text-black"
+              className="rounded-full px-3 py-2 text-sm text-[#86868b] transition hover:bg-white/40 hover:text-[#1d1d1f]"
             >
               문제
             </a>
             <a
               data-testid="link-solution"
               href="#solution"
-              className="rounded-full px-3 py-2 text-sm text-black/70 transition hover:bg-black/5 hover:text-black"
+              className="rounded-full px-3 py-2 text-sm text-[#86868b] transition hover:bg-white/40 hover:text-[#1d1d1f]"
             >
               솔루션
             </a>
             <a
               data-testid="link-effect"
               href="#effect"
-              className="rounded-full px-3 py-2 text-sm text-black/70 transition hover:bg-black/5 hover:text-black"
+              className="rounded-full px-3 py-2 text-sm text-[#86868b] transition hover:bg-white/40 hover:text-[#1d1d1f]"
             >
               기대효과
             </a>
@@ -268,9 +268,9 @@ function Nav({ onOpenModal }: { onOpenModal: () => void }) {
             <Button
               data-testid="button-cta-top"
               onClick={onOpenModal}
-              className="rounded-full bg-black px-4 text-white shadow-sm hover:bg-black/90"
+              className="rounded-full bg-[#1d1d1f] px-5 text-white shadow-sm hover:bg-[#1d1d1f]/90 transition-all hover:scale-105 active:scale-95"
             >
-              데모 보기
+              시작하기
               <ChevronRight className="ml-1 h-4 w-4" />
             </Button>
           </div>
@@ -294,7 +294,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
             >
               <h1
                 data-testid="text-hero-title"
-                className="text-balance text-5xl font-semibold tracking-tight text-black md:text-7xl"
+                className="text-balance text-5xl font-semibold tracking-tight text-[#1d1d1f] md:text-7xl"
                 style={{ letterSpacing: "-0.04em", lineHeight: "1.1" }}
               >
                 클릭 한번으로,<br />
@@ -303,7 +303,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
 
               <p
                 data-testid="text-hero-subtitle"
-                className="mt-8 max-w-xl mx-auto text-pretty text-lg leading-relaxed text-black/70 md:text-xl"
+                className="mt-8 max-w-xl mx-auto text-pretty text-lg leading-relaxed text-[#86868b] md:text-xl"
               >
                 팀의 성패는 시작 단계에서 결정됩니다.<br />
                 who2meet은 가장 과학적인 방식으로 당신의 팀원을 찾아드립니다.
@@ -313,7 +313,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                 <Button
                   data-testid="button-cta-hero"
                   onClick={onOpenModal}
-                  className="h-12 rounded-full bg-black px-8 text-white shadow-sm hover:bg-black/90 text-lg"
+                  className="h-12 rounded-full bg-[#1d1d1f] px-8 text-white shadow-sm hover:bg-[#1d1d1f]/90 text-lg transition-all hover:scale-105 active:scale-95"
                 >
                   who2meet으로 시작하기
                   <ArrowRight className="ml-2 h-5 w-5" />
@@ -334,7 +334,7 @@ function Problem() {
     <section id="problem" className="py-20 bg-white">
       <Container>
         <div className="text-center mb-16">
-          <h2 className="text-xl font-medium text-black/60">다가오는 1학기, 팀플 수업이 걱정이신가요?</h2>
+          <h2 className="text-xl font-medium text-[#86868b]">다가오는 1학기, 팀플 수업이 걱정이신가요?</h2>
         </div>
 
         <div className="relative flex flex-col items-center justify-center">
@@ -342,7 +342,7 @@ function Problem() {
              <img 
                src={studentImg} 
                alt="University Students" 
-               className="w-full h-auto max-w-[400px] object-contain"
+               className="w-full h-auto max-w-[400px] object-contain opacity-90"
              />
              
              {/* Speech Bubbles */}
@@ -350,9 +350,9 @@ function Problem() {
                initial={{ opacity: 0, scale: 0.8 }}
                whileInView={{ opacity: 1, scale: 1 }}
                viewport={{ once: true }}
-               className="absolute -top-4 -left-4 md:-left-20 max-w-[200px] glass p-4 rounded-2xl shadow-xl"
+               className="absolute -top-4 -left-4 md:-left-20 max-w-[220px] glass p-5 rounded-[24px] shadow-2xl border-white/60 bg-white/70 backdrop-blur-2xl"
              >
-               <p className="text-sm font-medium leading-relaxed">
+               <p className="text-sm font-medium leading-relaxed text-[#1d1d1f]">
                  "팀원들끼리 관심사가 다른 바람에 주제를 하나로 결정하는 게 힘들었어요"
                </p>
              </motion.div>
@@ -362,9 +362,9 @@ function Problem() {
                whileInView={{ opacity: 1, scale: 1 }}
                viewport={{ once: true }}
                transition={{ delay: 0.2 }}
-               className="absolute top-20 -right-4 md:-right-20 max-w-[200px] glass p-4 rounded-2xl shadow-xl"
+               className="absolute top-20 -right-4 md:-right-20 max-w-[220px] glass p-5 rounded-[24px] shadow-2xl border-white/60 bg-white/70 backdrop-blur-2xl"
              >
-               <p className="text-sm font-medium leading-relaxed">
+               <p className="text-sm font-medium leading-relaxed text-[#1d1d1f]">
                  "아무도 의견 제시를 안해서 아이디에이션하는데 시간이 오래 걸렸어요"
                </p>
              </motion.div>
@@ -622,40 +622,40 @@ function Effect({ onOpenModal }: { onOpenModal: () => void }) {
   ];
 
   return (
-    <section id="effect" className="py-16 md:py-20">
+    <section id="effect" className="py-20">
       <Container>
         <div className="grid items-end gap-8 md:grid-cols-[1.05fr_0.95fr]">
           <div>
             <Badge
               data-testid="badge-effect"
-              className="glass rounded-full border-black/10 bg-white/50 px-3 py-1 text-xs font-semibold text-black/65"
+              className="glass rounded-full border-white/40 bg-white/50 px-3 py-1 text-xs font-semibold text-[#86868b]"
             >
               Impact
             </Badge>
             <h2
               data-testid="text-effect-title"
-              className="mt-4 text-3xl font-semibold tracking-tight text-black md:text-4xl"
+              className="mt-4 text-3xl font-semibold tracking-tight text-[#1d1d1f] md:text-4xl"
               style={{ letterSpacing: "-0.02em" }}
             >
-              팀매치가 만드는 변화
+              who2meet이 만드는 변화
             </h2>
             <p
               data-testid="text-effect-desc"
-              className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-black/70"
+              className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-[#86868b]"
             >
               ‘잘하는 일’과 ‘하고 싶은 일’을 기반으로 시작하면,
               팀은 처음부터 같은 방향을 보게 됩니다.
             </p>
           </div>
 
-          <div className="glass rounded-3xl border-black/10 bg-white/50 p-5 md:p-6">
-            <div className="text-xs font-semibold text-black/55">한 줄 요약</div>
+          <div className="glass rounded-3xl border-white/40 bg-white/50 p-6 shadow-2xl backdrop-blur-2xl">
+            <div className="text-xs font-semibold text-[#86868b]">한 줄 요약</div>
             <div
               data-testid="text-effect-summary"
-              className="mt-2 text-pretty text-lg font-semibold leading-relaxed text-black"
+              className="mt-2 text-pretty text-lg font-semibold leading-relaxed text-[#1d1d1f]"
             >
               랜덤이 아니라 설계된 매칭으로,
-              <span className="text-black/80">팀플의 시작을 바꿉니다.</span>
+              <span className="text-[#86868b]"> 팀플의 시작을 바꿉니다.</span>
             </div>
           </div>
         </div>
@@ -665,24 +665,24 @@ function Effect({ onOpenModal }: { onOpenModal: () => void }) {
             <GlassCard
               key={e.title}
               testId={`card-effect-${i}`}
-              className="p-7 md:p-8"
+              className="p-8 border-white/40 bg-white/50 shadow-2xl transition-all hover:scale-[1.02]"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <div
                     data-testid={`text-effect-card-title-${i}`}
-                    className="text-lg font-semibold tracking-tight text-black"
+                    className="text-lg font-semibold tracking-tight text-[#1d1d1f]"
                   >
                     {e.title}
                   </div>
                   <div
                     data-testid={`text-effect-card-desc-${i}`}
-                    className="mt-2 text-sm leading-relaxed text-black/70"
+                    className="mt-2 text-sm leading-relaxed text-[#86868b]"
                   >
                     {e.desc}
                   </div>
                 </div>
-                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-black text-white shadow-sm">
+                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#1d1d1f] text-white shadow-xl">
                   <Check className="h-5 w-5" strokeWidth={2.2} />
                 </div>
               </div>
@@ -690,63 +690,44 @@ function Effect({ onOpenModal }: { onOpenModal: () => void }) {
           ))}
         </div>
 
-        <div className="mt-10">
-          <div className="glass-strong noise relative overflow-hidden rounded-[28px] border-black/10 bg-white/55 p-7 md:p-10">
-            <div
-              className="pointer-events-none absolute inset-0 opacity-35"
-              style={{
-                backgroundImage: `url(${refPattern})`,
-                backgroundRepeat: "repeat",
-                backgroundSize: "520px auto",
-                maskImage:
-                  "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.65) 25%, rgba(0,0,0,.65) 75%, rgba(0,0,0,0) 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.65) 25%, rgba(0,0,0,.65) 75%, rgba(0,0,0,0) 100%)",
-              }}
-            />
-            <div className="relative">
-              <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div className="mt-20">
+          <div className="glass-strong noise relative overflow-hidden rounded-[40px] border-white/40 bg-white/45 p-10 md:p-14 shadow-2xl">
+            <div className="relative z-10">
+              <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
                 <div>
                   <div
                     data-testid="text-cta-title"
-                    className="text-2xl font-semibold tracking-tight text-black md:text-3xl"
+                    className="text-3xl font-semibold tracking-tight text-[#1d1d1f] md:text-4xl"
                     style={{ letterSpacing: "-0.02em" }}
                   >
                     이제 팀플을 ‘운’에 맡기지 마세요.
                   </div>
                   <div
                     data-testid="text-cta-desc"
-                    className="mt-3 max-w-2xl text-sm leading-relaxed text-black/70"
+                    className="mt-4 max-w-2xl text-base leading-relaxed text-[#86868b]"
                   >
                     역할·관심사 기반으로, 빠른 합의와 균등한 실행력을 가진 팀을 만들어보세요.
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3 sm:flex-row">
+                <div className="flex flex-col gap-4 sm:flex-row">
                   <Button
                     data-testid="button-cta-bottom"
                     onClick={onOpenModal}
-                    className="h-11 rounded-full bg-black px-6 text-white shadow-sm hover:bg-black/90"
+                    className="h-14 rounded-full bg-[#1d1d1f] px-10 text-white shadow-2xl hover:scale-105 transition-all active:scale-95 text-lg"
                   >
                     지금 시작하기
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
-                  <a
-                    data-testid="link-contact"
-                    href="#"
-                    className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 bg-white/60 px-6 text-sm font-semibold text-black/75 backdrop-blur transition hover:bg-white/80"
-                  >
-                    문의하기
-                  </a>
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-black/55">
+              <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold text-[#86868b]">
                 {["역할 균등", "관심사 정렬", "협업 효율"].map((t) => (
                   <span
                     key={t}
                     data-testid={`badge-cta-${t}`}
-                    className="glass inline-flex items-center rounded-full border-black/10 bg-white/45 px-3 py-1"
+                    className="glass inline-flex items-center rounded-full border-white/40 bg-white/60 px-4 py-1.5 shadow-sm"
                   >
                     {t}
                   </span>
@@ -762,48 +743,48 @@ function Effect({ onOpenModal }: { onOpenModal: () => void }) {
 
 function Footer() {
   return (
-    <footer className="border-t border-black/5 bg-white/70 backdrop-blur-xl">
+    <footer className="border-t border-white/20 bg-white/60 backdrop-blur-2xl">
       <Container>
         <div className="flex flex-col gap-3 py-10 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-2xl border border-black/10 bg-white/70 shadow-sm">
-              <Sparkles className="h-4 w-4" strokeWidth={2.2} />
+            <span className="grid h-9 w-9 place-items-center rounded-2xl border border-white/40 bg-white/80 shadow-sm">
+              <Sparkles className="h-4 w-4 text-[#1d1d1f]" strokeWidth={2.2} />
             </span>
             <div>
               <div
                 data-testid="text-footer-brand"
-                className="text-sm font-semibold tracking-tight text-black"
+                className="text-sm font-semibold tracking-tight text-[#1d1d1f]"
               >
                 who2meet
               </div>
               <div
                 data-testid="text-footer-tagline"
-                className="text-xs text-black/55"
+                className="text-xs text-[#86868b]"
               >
                 성공하는 팀을 만드는 팀빌딩
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-black/60">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#86868b]">
             <a
               data-testid="link-footer-problem"
               href="#problem"
-              className="hover:text-black"
+              className="hover:text-[#1d1d1f]"
             >
               문제
             </a>
             <a
               data-testid="link-footer-solution"
               href="#solution"
-              className="hover:text-black"
+              className="hover:text-[#1d1d1f]"
             >
               솔루션
             </a>
             <a
               data-testid="link-footer-effect"
               href="#effect"
-              className="hover:text-black"
+              className="hover:text-[#1d1d1f]"
             >
               기대효과
             </a>
@@ -811,7 +792,7 @@ function Footer() {
 
           <div
             data-testid="text-footer-copy"
-            className="text-xs text-black/45"
+            className="text-xs text-[#86868b]/60"
           >
             © {new Date().getFullYear()} who2meet. All rights reserved.
           </div>
