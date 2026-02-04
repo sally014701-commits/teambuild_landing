@@ -114,7 +114,7 @@ function LeadModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }
               <X className="h-5 w-5" />
             </button>
             <div className="mb-6">
-              <h3 className="text-2xl font-semibold text-black">팀매치 시작하기</h3>
+              <h3 className="text-2xl font-semibold text-black">who2meet 시작하기</h3>
               <p className="mt-2 text-sm text-black/60">
                 이름과 이메일을 남겨주시면 서비스 런칭 시 가장 먼저 알려드려요.
               </p>
@@ -231,7 +231,7 @@ function Nav({ onOpenModal }: { onOpenModal: () => void }) {
             <span className="grid h-8 w-8 place-items-center rounded-xl border border-black/10 bg-white/70 shadow-sm">
               <Sparkles className="h-4 w-4" strokeWidth={2.2} />
             </span>
-            팀매치
+            who2meet
             <Badge
               data-testid="badge-alpha"
               className="ml-2 rounded-full border border-black/10 bg-white/60 px-2 py-0.5 text-[11px] font-semibold text-black/70"
@@ -285,202 +285,40 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
     <section id="top" className="relative overflow-hidden">
       <div className="soft-glow">
         <div className="pointer-events-none absolute inset-0 hero-pattern opacity-40" />
-        <div
-          className="pointer-events-none absolute -right-10 top-20 hidden h-[420px] w-[720px] rotate-6 opacity-70 md:block"
-          style={{
-            backgroundImage: `url(${refPattern})`,
-            backgroundRepeat: "repeat",
-            backgroundSize: "520px auto",
-            maskImage:
-              "radial-gradient(closest-side at 55% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,.95) 25%, rgba(0,0,0,0) 70%)",
-            WebkitMaskImage:
-              "radial-gradient(closest-side at 55% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,.95) 25%, rgba(0,0,0,0) 70%)",
-          }}
-        />
-
         <Container>
-          <div className="grid items-center gap-10 py-14 md:grid-cols-[1.15fr_0.85fr] md:py-20">
+          <div className="flex flex-col items-center justify-center text-center py-20 md:py-32">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge
-                  data-testid="badge-tagline"
-                  className="glass rounded-full border-black/10 bg-white/50 px-3 py-1 text-xs font-semibold text-black/65"
-                >
-                  랜덤 매칭의 반대편
-                </Badge>
-                <Badge
-                  data-testid="badge-tagline-2"
-                  className="glass rounded-full border-black/10 bg-white/40 px-3 py-1 text-xs font-semibold text-black/60"
-                >
-                  역할·관심사 기반 팀빌딩
-                </Badge>
-              </div>
-
               <h1
                 data-testid="text-hero-title"
-                className="mt-5 text-balance text-4xl font-semibold tracking-tight text-black md:text-6xl"
-                style={{ letterSpacing: "-0.03em" }}
+                className="text-balance text-5xl font-semibold tracking-tight text-black md:text-7xl"
+                style={{ letterSpacing: "-0.04em", lineHeight: "1.1" }}
               >
-                팀플 실패의 원인은
-                <span className="block">
-                  <span className="text-black">‘사람’</span>이 아니라
-                  <span className="text-black"> ‘매칭 방식’</span>입니다.
-                </span>
+                클릭 한번으로,<br />
+                성공하는 팀을 만듭니다
               </h1>
 
               <p
                 data-testid="text-hero-subtitle"
-                className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-black/70 md:text-lg"
+                className="mt-8 max-w-xl mx-auto text-pretty text-lg leading-relaxed text-black/70 md:text-xl"
               >
-                팀매치는 <b className="text-black/85">역할 우선순위</b>와
-                <b className="text-black/85"> 관심 키워드</b>로 팀을 설계해,
-                시작부터 합이 맞는 팀을 만듭니다.
+                팀의 성패는 시작 단계에서 결정됩니다.<br />
+                who2meet은 가장 과학적인 방식으로 당신의 팀원을 찾아드립니다.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center justify-center">
                 <Button
                   data-testid="button-cta-hero"
                   onClick={onOpenModal}
-                  className="h-11 rounded-full bg-black px-6 text-white shadow-sm hover:bg-black/90"
+                  className="h-12 rounded-full bg-black px-8 text-white shadow-sm hover:bg-black/90 text-lg"
                 >
-                  팀매치로 시작하기
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  who2meet으로 시작하기
+                  <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
-                <a
-                  data-testid="link-see-how"
-                  href="#solution"
-                  className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 bg-white/60 px-6 text-sm font-semibold text-black/75 backdrop-blur transition hover:bg-white/80"
-                >
-                  어떻게 작동하나요?
-                </a>
               </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-black/60">
-                <div
-                  data-testid="text-hero-metric-1"
-                  className="inline-flex items-center gap-2"
-                >
-                  <span className="grid h-6 w-6 place-items-center rounded-full border border-black/10 bg-white/50">
-                    <BadgeCheck className="h-3.5 w-3.5" strokeWidth={2.2} />
-                  </span>
-                  역할 겹침 최소화
-                </div>
-                <div className="h-4 w-px bg-black/10" />
-                <div
-                  data-testid="text-hero-metric-2"
-                  className="inline-flex items-center gap-2"
-                >
-                  <span className="grid h-6 w-6 place-items-center rounded-full border border-black/10 bg-white/50">
-                    <Users className="h-3.5 w-3.5" strokeWidth={2.2} />
-                  </span>
-                  관심사 정렬
-                </div>
-                <div className="h-4 w-px bg-black/10" />
-                <div
-                  data-testid="text-hero-metric-3"
-                  className="inline-flex items-center gap-2"
-                >
-                  <span className="grid h-6 w-6 place-items-center rounded-full border border-black/10 bg-white/50">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
-                  </span>
-                  빠른 합의
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.05, ease: [0.2, 0.8, 0.2, 1] }}
-              className="relative"
-            >
-              <GlassCard testId="card-hero-preview" className="p-5 md:p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 rounded-full bg-black/30" />
-                    <div className="h-2 w-2 rounded-full bg-black/20" />
-                    <div className="h-2 w-2 rounded-full bg-black/15" />
-                  </div>
-                  <div className="text-xs font-semibold text-black/55">팀매치 데모</div>
-                </div>
-
-                <div className="mt-5 space-y-5">
-                  <div>
-                    <div className="text-xs font-semibold text-black/55">역할 우선순위</div>
-                    <div className="mt-2 grid grid-cols-2 gap-2">
-                      {rolePool.map((r, i) => (
-                        <div
-                          key={r.label}
-                          data-testid={`chip-role-${i}`}
-                          className={cx(
-                            "glass flex items-center gap-2 rounded-2xl border-black/10 bg-white/50 px-3 py-3",
-                            i === 0 && "border-black/15 bg-white/65",
-                          )}
-                        >
-                          <r.icon className="h-4 w-4 text-black/70" strokeWidth={2.2} />
-                          <div className="flex-1">
-                            <div className="text-sm font-semibold text-black/80">
-                              {r.label}
-                            </div>
-                            <div className="text-[11px] text-black/55">
-                              {i === 0 ? "1순위" : i === 1 ? "2순위" : "선택"}
-                            </div>
-                          </div>
-                          {i < 2 && (
-                            <span className="rounded-full bg-black/5 px-2 py-1 text-[11px] font-semibold text-black/55">
-                              우선
-                            </span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="text-xs font-semibold text-black/55">관심 키워드</div>
-                      <div className="text-[11px] font-semibold text-black/45">
-                        3개 선택
-                      </div>
-                    </div>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {keywordPool.slice(0, 9).map((k, i) => (
-                        <span
-                          key={k}
-                          data-testid={`tag-keyword-${k}`}
-                          className={cx(
-                            "glass inline-flex items-center rounded-full border-black/10 bg-white/45 px-3 py-1 text-xs font-semibold",
-                            i % 4 === 0 && "bg-white/65",
-                          )}
-                        >
-                          {k}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="glass flex items-center justify-between rounded-2xl border-black/10 bg-white/55 px-4 py-4">
-                    <div>
-                      <div className="text-sm font-semibold text-black/80">
-                        팀 추천 결과
-                      </div>
-                      <div className="text-xs text-black/55">
-                        역할이 고르게 분배되고 관심사가 겹치는 팀
-                      </div>
-                    </div>
-                    <div className="grid h-10 w-10 place-items-center rounded-2xl bg-black text-white shadow-sm">
-                      <Sparkles className="h-5 w-5" strokeWidth={2.2} />
-                    </div>
-                  </div>
-                </div>
-              </GlassCard>
-
-              <div className="pointer-events-none absolute -bottom-6 -left-6 h-24 w-24 rounded-[28px] bg-white/60 blur-0" />
-              <div className="pointer-events-none absolute -top-8 -right-10 h-32 w-32 rounded-full bg-white/50 blur-[2px]" />
             </motion.div>
           </div>
         </Container>
@@ -489,107 +327,48 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
   );
 }
 
+import studentImg from "@/assets/student-3d.png";
+
 function Problem() {
-  const [idx, setIdx] = useState(0);
-
-  const activeQuote = quotes[idx % quotes.length];
-
   return (
-    <section id="problem" className="py-16 md:py-20">
+    <section id="problem" className="py-20 bg-white">
       <Container>
-        <div className="grid items-start gap-10 md:grid-cols-[0.95fr_1.05fr]">
-          <div>
-            <div className="flex items-center gap-2">
-              <Badge
-                data-testid="badge-problem"
-                className="glass rounded-full border-black/10 bg-white/50 px-3 py-1 text-xs font-semibold text-black/65"
-              >
-                Problem
-              </Badge>
-              <span
-                data-testid="text-problem-lead"
-                className="text-sm font-semibold text-black/55"
-              >
-                랜덤 배정이 만드는 ‘침묵’과 ‘충돌’
-              </span>
-            </div>
+        <div className="text-center mb-16">
+          <h2 className="text-xl font-medium text-black/60">다가오는 1학기, 팀플 수업이 걱정이신가요?</h2>
+        </div>
 
-            <h2
-              data-testid="text-problem-title"
-              className="mt-4 text-3xl font-semibold tracking-tight text-black md:text-4xl"
-              style={{ letterSpacing: "-0.02em" }}
-            >
-              팀플이 어려운 이유는
-              <span className="block text-black/80">사람이 아니라 구조입니다.</span>
-            </h2>
+        <div className="relative flex flex-col items-center justify-center">
+          <div className="relative w-full max-w-2xl mx-auto flex items-center justify-center">
+             <img 
+               src={studentImg} 
+               alt="University Students" 
+               className="w-full h-auto max-w-[400px] object-contain"
+             />
+             
+             {/* Speech Bubbles */}
+             <motion.div 
+               initial={{ opacity: 0, scale: 0.8 }}
+               whileInView={{ opacity: 1, scale: 1 }}
+               viewport={{ once: true }}
+               className="absolute -top-4 -left-4 md:-left-20 max-w-[200px] glass p-4 rounded-2xl shadow-xl"
+             >
+               <p className="text-sm font-medium leading-relaxed">
+                 "팀원들끼리 관심사가 다른 바람에 주제를 하나로 결정하는 게 힘들었어요"
+               </p>
+             </motion.div>
 
-            <p
-              data-testid="text-problem-desc"
-              className="mt-4 max-w-md text-pretty text-base leading-relaxed text-black/70"
-            >
-              랜덤 매칭은 역할 공백과 관심사 불일치로 시작부터 에너지를 소모하게 만들어요.
-              결국 합의가 늦어지고, 일정은 무너집니다.
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {quotes.slice(0, 4).map((q, i) => (
-                <Pill
-                  key={q}
-                  testId={`button-quote-${i}`}
-                  active={i === idx}
-                  onClick={() => setIdx(i)}
-                >
-                  인용 {i + 1}
-                </Pill>
-              ))}
-            </div>
-
-            <div
-              data-testid="text-problem-point"
-              className="mt-6 rounded-2xl border border-black/10 bg-white/60 p-4 text-sm leading-relaxed text-black/70 backdrop-blur"
-            >
-              <b className="text-black/85">핵심:</b> 팀플 실패의 원인은 ‘사람’이 아니라
-              <b className="text-black/85"> 매칭 방식</b>입니다.
-            </div>
+             <motion.div 
+               initial={{ opacity: 0, scale: 0.8 }}
+               whileInView={{ opacity: 1, scale: 1 }}
+               viewport={{ once: true }}
+               transition={{ delay: 0.2 }}
+               className="absolute top-20 -right-4 md:-right-20 max-w-[200px] glass p-4 rounded-2xl shadow-xl"
+             >
+               <p className="text-sm font-medium leading-relaxed">
+                 "아무도 의견 제시를 안해서 아이디에이션하는데 시간이 오래 걸렸어요"
+               </p>
+             </motion.div>
           </div>
-
-          <GlassCard testId="card-quote" className="p-7 md:p-9">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <div
-                  data-testid="text-quote-label"
-                  className="text-xs font-semibold uppercase tracking-wider text-black/45"
-                >
-                  Student voice
-                </div>
-                <div
-                  data-testid="text-quote"
-                  className="mt-3 text-pretty text-xl font-semibold leading-relaxed text-black"
-                  style={{ letterSpacing: "-0.01em" }}
-                >
-                  “{activeQuote}”
-                </div>
-              </div>
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-black/5">
-                <Sparkles className="h-5 w-5 text-black/70" strokeWidth={2.2} />
-              </div>
-            </div>
-
-            <div className="mt-8 grid gap-3 md:grid-cols-3">
-              {["관심사 불일치", "의견 침묵", "역할 겹침"].map((t, i) => (
-                <div
-                  key={t}
-                  data-testid={`card-symptom-${i}`}
-                  className="glass rounded-2xl border-black/10 bg-white/45 p-4"
-                >
-                  <div className="text-sm font-semibold text-black/80">{t}</div>
-                  <div className="mt-1 text-xs leading-relaxed text-black/55">
-                    시작이 흔들리면 끝까지 흔들려요.
-                  </div>
-                </div>
-              ))}
-            </div>
-          </GlassCard>
         </div>
       </Container>
     </section>
@@ -995,7 +774,7 @@ function Footer() {
                 data-testid="text-footer-brand"
                 className="text-sm font-semibold tracking-tight text-black"
               >
-                팀매치
+                who2meet
               </div>
               <div
                 data-testid="text-footer-tagline"
@@ -1034,7 +813,7 @@ function Footer() {
             data-testid="text-footer-copy"
             className="text-xs text-black/45"
           >
-            © {new Date().getFullYear()} TeamMatch. All rights reserved.
+            © {new Date().getFullYear()} who2meet. All rights reserved.
           </div>
         </div>
       </Container>

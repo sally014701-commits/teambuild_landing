@@ -21,9 +21,9 @@ export async function registerRoutes(
         console.log("Resend client initialized with fromEmail:", fromEmail);
         
         const emailResult = await client.emails.send({
-          from: `TeamMatch <onboarding@resend.dev>`,
+          from: `who2meet <onboarding@resend.dev>`,
           to: "sally014701@g.skku.edu",
-          subject: `[새 신청] ${data.name}님이 팀매치에 관심을 보였습니다.`,
+          subject: `[새 신청] ${data.name}님이 who2meet에 관심을 보였습니다.`,
           html: `
             <h3>새로운 리드 신청</h3>
             <p><strong>이름:</strong> ${data.name}</p>
