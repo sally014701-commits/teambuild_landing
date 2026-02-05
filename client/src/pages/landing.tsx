@@ -283,6 +283,8 @@ function Nav({ onOpenModal }: { onOpenModal: () => void }) {
 }
 
 import studentImg from "@/assets/student-3d.png";
+import roleTagsImg from "@/assets/role-tags.png";
+import interestTagsImg from "@/assets/interest-tags.png";
 
 function Hero({ onOpenModal }: { onOpenModal: () => void }) {
   return (
@@ -478,6 +480,14 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
                   역할을 선택합니다. 팀매치는 역할이 겹치지 않게 분배해 공백을 줄입니다.
                 </p>
 
+                <div className="mt-4 overflow-hidden rounded-2xl border border-black/5 shadow-sm">
+                  <img 
+                    src={roleTagsImg} 
+                    alt="Role Selection Interface" 
+                    className="w-full h-auto object-cover opacity-90"
+                  />
+                </div>
+
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   <div className="glass rounded-2xl border-black/10 bg-white/45 p-4">
                     <div className="text-xs font-semibold text-black/55">1순위</div>
@@ -548,6 +558,14 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
                   개인 키워드(또는 조교가 제시한 키워드) 중 여러 개를 선택해 팀의 주제
                   합의를 빠르게 만듭니다.
                 </p>
+
+                <div className="mt-4 overflow-hidden rounded-2xl border border-black/5 shadow-sm">
+                  <img 
+                    src={interestTagsImg} 
+                    alt="Interest Tags Interface" 
+                    className="w-full h-auto object-cover opacity-90"
+                  />
+                </div>
 
                 <div className="mt-5">
                   <div className="text-xs font-semibold text-black/55">
