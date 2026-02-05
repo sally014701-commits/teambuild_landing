@@ -462,7 +462,7 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <GlassCard testId="card-feature-1" className="p-7 md:p-8">
             <div className="flex items-start gap-4">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-black text-white shadow-sm">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#333333] text-white shadow-sm">
                 <Split className="h-5 w-5" strokeWidth={2.2} />
               </div>
               <div className="flex-1">
@@ -541,7 +541,7 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
 
           <GlassCard testId="card-feature-2" className="p-7 md:p-8">
             <div className="flex items-start gap-4">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-black text-white shadow-sm">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#333333] text-white shadow-sm">
                 <Shapes className="h-5 w-5" strokeWidth={2.2} />
               </div>
               <div className="flex-1">
@@ -730,7 +730,7 @@ function Effect({ onOpenModal }: { onOpenModal: () => void }) {
                     {e.desc}
                   </div>
                 </div>
-                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#1d1d1f] text-white shadow-xl">
+                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#333333] text-white shadow-xl">
                   <Check className="h-5 w-5" strokeWidth={2.2} />
                 </div>
               </div>
