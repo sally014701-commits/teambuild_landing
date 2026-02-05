@@ -58,8 +58,8 @@ function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
-function Container({ children }: { children: React.ReactNode }) {
-  return <div className="mx-auto w-full max-w-6xl px-6">{children}</div>;
+function Container({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={cx("mx-auto w-full max-w-6xl px-6", className)}>{children}</div>;
 }
 
 function LeadModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
@@ -285,13 +285,24 @@ function Nav({ onOpenModal }: { onOpenModal: () => void }) {
 import studentImg from "@/assets/student-3d.png";
 import roleTagsImg from "@/assets/role-tags.png";
 import interestTagsImg from "@/assets/interest-tags.png";
+import heroBgElements from "@/assets/hero-bg-elements.png";
 
 function Hero({ onOpenModal }: { onOpenModal: () => void }) {
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section id="top" className="relative overflow-hidden bg-white">
       <div className="soft-glow">
-        <div className="pointer-events-none absolute inset-0 hero-pattern opacity-40" />
-        <Container>
+        <div 
+          className="pointer-events-none absolute inset-0 z-0 opacity-60"
+          style={{
+            backgroundImage: `url(${heroBgElements})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            maskImage: 'radial-gradient(circle, transparent 20%, black 70%)',
+            WebkitMaskImage: 'radial-gradient(circle, transparent 20%, black 70%)',
+          }}
+        />
+        <div className="pointer-events-none absolute inset-0 hero-pattern opacity-40 z-0" />
+        <Container className="relative z-10">
           <div className="flex flex-col items-center justify-center text-center py-20 md:py-32">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
