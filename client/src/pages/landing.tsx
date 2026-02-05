@@ -283,8 +283,9 @@ function Nav({ onOpenModal }: { onOpenModal: () => void }) {
 }
 
 import studentImg from "@/assets/student-3d.png";
-import roleTagsImg from "@/assets/role-tags.png";
-import interestTagsImg from "@/assets/interest-tags.png";
+import roleDiversityImg from "@/assets/role-diversity.png";
+import interestSimilarityImg from "@/assets/interest-similarity.png";
+import extroversionBalanceImg from "@/assets/extroversion-balance.png";
 import heroBgElements from "@/assets/hero-bg-elements.png";
 
 function Hero({ onOpenModal }: { onOpenModal: () => void }) {
@@ -449,8 +450,7 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
               data-testid="text-solution-desc"
               className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-black/70"
             >
-              구성원들이 “잘할 수 있는 역할”과 “관심 키워드”를 미리 선택하면, 팀매치가
-              균등한 역할 분배와 관심사 정렬을 동시에 만족하는 팀을 추천합니다.
+              팀매치는 “역할 다양성”, “관심사 유사도”, 그리고 “외향성 균형”이라는 세 가지 핵심 지표를 바탕으로 최적의 팀 조합을 찾아드립니다.
             </p>
           </div>
 
