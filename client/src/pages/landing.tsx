@@ -105,7 +105,7 @@ function LeadModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="glass-strong noise relative w-full max-w-md overflow-hidden rounded-[28px] border-white/40 bg-white/75 p-8 shadow-2xl"
+            className="noise relative w-full max-w-md overflow-hidden rounded-[28px] border-white/40 bg-white p-8 shadow-2xl"
           >
             <button
               onClick={onClose}
