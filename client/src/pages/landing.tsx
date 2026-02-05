@@ -404,7 +404,7 @@ function Problem() {
               viewport={{ once: true }}
               className="inline-block"
             >
-              <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-[#1d1d1f] leading-tight">
+              <h3 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-[#1d1d1f] leading-[1.4] md:leading-[1.5]">
                 팀플 실패의 원인은<br />
                 <span className="text-[#86868b]">‘사람’</span>이 아니라<br />
                 <span className="bg-gradient-to-r from-[#e0c3fc] to-[#8ec5fc] bg-clip-text text-transparent">‘랜덤 매칭 방식’</span>입니다
