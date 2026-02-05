@@ -323,7 +323,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                   href="https://jongwyi.github.io/who-to-v2/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-12 rounded-full bg-[#f5f5f7] px-8 text-[#1d1d1f] shadow-sm hover:bg-[#e8e8ed] text-lg transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center font-semibold border border-[#d2d2d7]/30"
+                  className="h-12 rounded-full bg-[#999999] px-8 text-white shadow-sm hover:bg-[#888888] text-lg transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center font-semibold"
                 >
                   who2meet 지금 무료로 체험하기
                   <ArrowRight className="ml-2 h-5 w-5" />
