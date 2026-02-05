@@ -265,14 +265,16 @@ function Nav({ onOpenModal }: { onOpenModal: () => void }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button
+            <a
               data-testid="button-cta-top"
-              onClick={onOpenModal}
-              className="rounded-full bg-[#1d1d1f] px-5 text-white shadow-sm hover:bg-[#1d1d1f]/90 transition-all hover:scale-105 active:scale-95"
+              href="https://jongwyi.github.io/who-to-v2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-[#1d1d1f] px-5 h-10 text-white shadow-sm hover:bg-[#1d1d1f]/90 transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center text-sm"
             >
               시작하기
               <ChevronRight className="ml-1 h-4 w-4" />
-            </Button>
+            </a>
           </div>
         </div>
       </Container>
@@ -739,14 +741,16 @@ function Effect({ onOpenModal }: { onOpenModal: () => void }) {
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row">
-                  <Button
+                  <a
                     data-testid="button-cta-bottom"
-                    onClick={onOpenModal}
-                    className="h-14 rounded-full bg-[#1d1d1f] px-10 text-white shadow-2xl hover:scale-105 transition-all active:scale-95 text-lg"
+                    href="https://jongwyi.github.io/who-to-v2/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-14 rounded-full bg-[#1d1d1f] px-10 text-white shadow-2xl hover:scale-105 transition-all active:scale-95 text-lg inline-flex items-center justify-center"
                   >
                     지금 시작하기
                     <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
+                  </a>
                 </div>
               </div>
 
