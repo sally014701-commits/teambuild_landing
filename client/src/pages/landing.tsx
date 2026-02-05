@@ -270,7 +270,7 @@ function Nav({ onOpenModal }: { onOpenModal: () => void }) {
               href="https://jongwyi.github.io/who-to-v2/"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[#1d1d1f] px-5 h-10 text-white shadow-sm hover:bg-[#1d1d1f]/90 transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center text-sm"
+              className="rounded-full bg-gradient-to-r from-[#e0c3fc] to-[#8ec5fc] px-5 h-10 text-white shadow-sm hover:opacity-90 transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center text-sm font-semibold"
             >
               시작하기
               <ChevronRight className="ml-1 h-4 w-4" />
@@ -317,13 +317,13 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                 who2meet은 최적의 팀원과 함께 할 수 있도록 해줍니다.
               </p>
 
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center justify-center">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center justify-center">
                 <a
                   data-testid="link-demo-external"
                   href="https://jongwyi.github.io/who-to-v2/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-12 rounded-full bg-[#1d1d1f] px-8 text-white shadow-sm hover:bg-[#1d1d1f]/90 text-lg transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center"
+                  className="h-12 rounded-full bg-gradient-to-r from-[#e0c3fc] to-[#8ec5fc] px-8 text-white shadow-sm hover:opacity-90 text-lg transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center font-semibold"
                 >
                   who2meet 지금 무료로 체험하기
                   <ArrowRight className="ml-2 h-5 w-5" />
@@ -331,7 +331,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                 <Button
                   data-testid="button-cta-hero"
                   onClick={onOpenModal}
-                  className="h-12 rounded-full border border-[#1d1d1f]/10 bg-white/60 px-8 text-[#1d1d1f] shadow-sm hover:bg-white/80 text-lg transition-all hover:scale-105 active:scale-95"
+                  className="h-12 rounded-full border border-[#e0c3fc]/20 bg-white/60 px-8 text-[#1d1d1f] shadow-sm hover:bg-white/80 text-lg transition-all hover:scale-105 active:scale-95 font-medium"
                 >
                   who2meet 런칭 알림 받기
                 </Button>
@@ -640,7 +640,7 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
                 href="https://jongwyi.github.io/who-to-v2/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-11 rounded-full bg-black px-6 text-white shadow-sm hover:bg-black/90 inline-flex items-center justify-center"
+                className="h-11 rounded-full bg-gradient-to-r from-[#e0c3fc] to-[#8ec5fc] px-6 text-white shadow-sm hover:opacity-90 inline-flex items-center justify-center font-semibold"
               >
                 팀 추천 받아보기
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -764,7 +764,7 @@ function Effect({ onOpenModal }: { onOpenModal: () => void }) {
                     href="https://jongwyi.github.io/who-to-v2/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-14 rounded-full bg-[#1d1d1f] px-10 text-white shadow-2xl hover:scale-105 transition-all active:scale-95 text-lg inline-flex items-center justify-center"
+                    className="h-14 rounded-full bg-gradient-to-r from-[#e0c3fc] to-[#8ec5fc] px-10 text-white shadow-2xl hover:scale-105 transition-all active:scale-95 text-lg inline-flex items-center justify-center font-semibold"
                   >
                     지금 시작하기
                     <ArrowRight className="ml-2 h-5 w-5" />
