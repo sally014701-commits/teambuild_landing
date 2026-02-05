@@ -470,162 +470,98 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           <GlassCard testId="card-feature-1" className="p-7 md:p-8">
-            <div className="flex items-start gap-4">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#333333] text-white shadow-sm">
-                <Split className="h-5 w-5" strokeWidth={2.2} />
-              </div>
-              <div className="flex-1">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-4">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#333333] text-white shadow-sm">
+                  <Split className="h-5 w-5" strokeWidth={2.2} />
+                </div>
                 <h3
                   data-testid="text-feature1-title"
                   className="text-base sm:text-lg font-semibold tracking-tight text-black"
                 >
-                  기능 1. 역할 우선순위 설정
+                  기능 1. 역할 다양성
                 </h3>
-                <p
-                  data-testid="text-feature1-desc"
-                  className="mt-2 text-sm leading-relaxed text-black/70"
-                >
-                  각자가 <b className="text-black/85">1순위 / 2순위</b>로 잘할 수 있는
-                  역할을 선택합니다. 팀매치는 역할이 겹치지 않게 분배해 공백을 줄입니다.
-                </p>
+              </div>
+              <p
+                data-testid="text-feature1-desc"
+                className="text-sm leading-relaxed text-black/70"
+              >
+                한 팀에 특정 역할이 편중되지 않도록 엔지니어, 연구자, 분석가 등 다양한 역량이 골고루 섞인 팀을 구성합니다.
+              </p>
 
-                <div className="mt-4 overflow-hidden rounded-2xl border border-black/5 shadow-sm">
-                  <img 
-                    src={roleTagsImg} 
-                    alt="Role Selection Interface" 
-                    className="w-full h-auto object-cover opacity-90"
-                  />
-                </div>
-
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  <div className="glass rounded-2xl border-black/10 bg-white/45 p-4">
-                    <div className="text-xs font-semibold text-black/55">1순위</div>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {rolePool.map((r) => (
-                        <button
-                          key={r.label}
-                          data-testid={`button-firstrole-${r.label}`}
-                          onClick={() => setFirstRole(r.label)}
-                          className={cx(
-                            "glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold transition",
-                            firstRole === r.label
-                              ? "border-black/15 bg-white/75 text-black"
-                              : "border-black/10 bg-white/45 text-black/70 hover:bg-white/60",
-                          )}
-                          type="button"
-                        >
-                          <r.icon className="h-3.5 w-3.5" strokeWidth={2.2} />
-                          {r.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="glass rounded-2xl border-black/10 bg-white/45 p-4">
-                    <div className="text-xs font-semibold text-black/55">2순위</div>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {rolePool.map((r) => (
-                        <button
-                          key={r.label}
-                          data-testid={`button-secondrole-${r.label}`}
-                          onClick={() => setSecondRole(r.label)}
-                          className={cx(
-                            "glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold transition",
-                            secondRole === r.label
-                              ? "border-black/15 bg-white/75 text-black"
-                              : "border-black/10 bg-white/45 text-black/70 hover:bg-white/60",
-                          )}
-                          type="button"
-                        >
-                          <r.icon className="h-3.5 w-3.5" strokeWidth={2.2} />
-                          {r.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+              <div className="mt-4 overflow-hidden rounded-2xl border border-black/5 shadow-sm bg-white/50">
+                <img 
+                  src={roleDiversityImg} 
+                  alt="Role Diversity Interface" 
+                  className="w-full h-auto object-cover opacity-90"
+                />
               </div>
             </div>
           </GlassCard>
 
           <GlassCard testId="card-feature-2" className="p-7 md:p-8">
-            <div className="flex items-start gap-4">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#333333] text-white shadow-sm">
-                <Shapes className="h-5 w-5" strokeWidth={2.2} />
-              </div>
-              <div className="flex-1">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-4">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#333333] text-white shadow-sm">
+                  <Shapes className="h-5 w-5" strokeWidth={2.2} />
+                </div>
                 <h3
                   data-testid="text-feature2-title"
                   className="text-base sm:text-lg font-semibold tracking-tight text-black"
                 >
-                  기능 2. 관심 키워드 선택
+                  기능 2. 관심사 유사도
                 </h3>
-                <p
-                  data-testid="text-feature2-desc"
-                  className="mt-2 text-sm leading-relaxed text-black/70"
+              </div>
+              <p
+                data-testid="text-feature2-desc"
+                className="text-sm leading-relaxed text-black/70"
+              >
+                비슷한 주제(AI, 핀테크 등)에 관심 있는 멤버들을 매칭하여 팀 프로젝트의 주제 선정과 몰입도를 극대화합니다.
+              </p>
+
+              <div className="mt-4 overflow-hidden rounded-2xl border border-black/5 shadow-sm bg-white/50">
+                <img 
+                  src={interestSimilarityImg} 
+                  alt="Interest Similarity Interface" 
+                  className="w-full h-auto object-cover opacity-90"
+                />
+              </div>
+            </div>
+          </GlassCard>
+
+          <GlassCard testId="card-feature-3" className="p-7 md:p-8">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-4">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#333333] text-white shadow-sm">
+                  <Users className="h-5 w-5" strokeWidth={2.2} />
+                </div>
+                <h3
+                  data-testid="text-feature3-title"
+                  className="text-base sm:text-lg font-semibold tracking-tight text-black"
                 >
-                  개인 키워드(또는 조교가 제시한 키워드) 중 여러 개를 선택해 팀의 주제
-                  합의를 빠르게 만듭니다.
-                </p>
+                  기능 3. 외향성 균형
+                </h3>
+              </div>
+              <p
+                data-testid="text-feature3-desc"
+                className="text-sm leading-relaxed text-black/70"
+              >
+                팀 내 소통의 원활함을 위해 내향적/외향적 성향을 분석하여 조화로운 분위기의 팀을 빌딩합니다.
+              </p>
 
-                <div className="mt-4 overflow-hidden rounded-2xl border border-black/5 shadow-sm">
-                  <img 
-                    src={interestTagsImg} 
-                    alt="Interest Tags Interface" 
-                    className="w-full h-auto object-cover opacity-90"
-                  />
-                </div>
-
-                <div className="mt-5">
-                  <div className="text-xs font-semibold text-black/55">
-                    키워드 선택 (최대 5개)
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {keywordPool.map((k) => {
-                      const isOn = selected.includes(k);
-                      const disabled = !isOn && selected.length >= 5;
-                      return (
-                        <button
-                          key={k}
-                          data-testid={`button-keyword-${k}`}
-                          onClick={() => {
-                            setSelected((prev) =>
-                              prev.includes(k)
-                                ? prev.filter((x) => x !== k)
-                                : prev.length >= 5
-                                  ? prev
-                                  : [...prev, k],
-                            );
-                          }}
-                          disabled={disabled}
-                          className={cx(
-                            "glass inline-flex items-center rounded-full border-black/10 px-3 py-1 text-xs font-semibold transition",
-                            isOn
-                              ? "bg-white/80 text-black"
-                              : "bg-white/45 text-black/65 hover:bg-white/60",
-                            disabled && "opacity-40",
-                          )}
-                          type="button"
-                        >
-                          {isOn && <Check className="mr-1 h-3.5 w-3.5" strokeWidth={2.2} />}
-                          {k}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div
-                    data-testid="text-selected-count"
-                    className="mt-3 text-xs font-semibold text-black/45"
-                  >
-                    선택됨: {selected.length}개
-                  </div>
-                </div>
+              <div className="mt-4 overflow-hidden rounded-2xl border border-black/5 shadow-sm bg-white/50">
+                <img 
+                  src={extroversionBalanceImg} 
+                  alt="Extroversion Balance Interface" 
+                  className="w-full h-auto object-cover opacity-90"
+                />
               </div>
             </div>
           </GlassCard>
         </div>
+
 
         <div className="mt-6">
           <GlassCard testId="card-recommend" className="p-6 md:p-8">
