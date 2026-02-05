@@ -346,7 +346,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
 
 function Problem() {
   return (
-    <section id="problem" className="py-20 bg-white">
+    <section id="problem" className="py-20 bg-gradient-to-b from-white via-[#fcfaff] to-[#f9f7ff]">
       <Container>
         <div className="text-center mb-16">
           <h2 className="text-xl font-medium text-[#86868b]">다가오는 1학기, 팀플 수업이 걱정이신가요?</h2>
@@ -417,7 +417,7 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
   }, [firstRole, secondRole, selected.length]);
 
   return (
-    <section id="solution" className="py-16 md:py-20">
+    <section id="solution" className="py-16 md:py-20 bg-gradient-to-b from-[#f9f7ff] via-[#f7f9ff] to-white">
       <Container>
         <div className="flex items-end justify-between gap-6">
           <div>
@@ -670,7 +670,7 @@ function Effect({ onOpenModal }: { onOpenModal: () => void }) {
   ];
 
   return (
-    <section id="effect" className="py-20">
+    <section id="effect" className="py-20 bg-gradient-to-b from-white via-[#fafffa] to-[#f5faff]">
       <Container>
         <div className="grid items-end gap-8 md:grid-cols-[1.05fr_0.95fr]">
           <div>
