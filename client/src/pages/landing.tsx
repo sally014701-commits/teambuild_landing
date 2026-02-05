@@ -302,7 +302,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
               <h1
                 data-testid="text-hero-title"
                 className="text-balance text-5xl font-semibold tracking-tight text-[#1d1d1f] md:text-7xl relative inline-block"
-                style={{ letterSpacing: "-0.04em", lineHeight: "1.1" }}
+                style={{ letterSpacing: "-0.04em", lineHeight: "1.3" }}
               >
                 클릭 한번으로,
                 <br />
