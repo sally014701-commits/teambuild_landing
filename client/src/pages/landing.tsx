@@ -312,7 +312,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
             >
               <h1
                 data-testid="text-hero-title"
-                className="text-balance text-5xl font-semibold tracking-tight text-[#1d1d1f] md:text-7xl relative inline-block"
+                className="text-balance text-4xl font-semibold tracking-tight text-[#1d1d1f] sm:text-5xl md:text-7xl relative inline-block"
                 style={{ letterSpacing: "-0.04em", lineHeight: "1.3" }}
               >
                 클릭 한번으로,
@@ -322,19 +322,19 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
 
               <p
                 data-testid="text-hero-subtitle"
-                className="mt-8 max-w-xl mx-auto text-pretty text-lg leading-[1.8] text-[#86868b] md:text-xl"
+                className="mt-8 max-w-xl mx-auto text-pretty text-base leading-[1.8] text-[#86868b] sm:text-lg md:text-xl"
               >
                 팀의 성패는 시작 단계에서 결정됩니다.<br />
                 who2meet은 최적의 팀원과 함께 할 수 있도록 해줍니다.
               </p>
 
-              <div className="mt-14 flex flex-col gap-3 sm:flex-row sm:items-center justify-center">
+              <div className="mt-10 md:mt-14 flex flex-col gap-3 sm:flex-row sm:items-center justify-center px-4">
                 <a
                   data-testid="link-demo-external"
                   href="https://jongwyi.github.io/who-to-v2/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-12 rounded-full bg-[#222222] px-8 text-white shadow-sm hover:bg-[#111111] text-lg transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center font-semibold"
+                  className="h-12 rounded-full bg-[#222222] px-6 sm:px-8 text-white shadow-sm hover:bg-[#111111] text-base sm:text-lg transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center font-semibold"
                 >
                   who2meet 지금 무료로 체험하기
                   <ArrowRight className="ml-2 h-5 w-5" />
@@ -342,7 +342,7 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
                 <Button
                   data-testid="button-cta-hero"
                   onClick={onOpenModal}
-                  className="h-12 rounded-full border border-[#e0c3fc]/20 bg-white/60 px-8 text-[#1d1d1f] shadow-sm hover:bg-white/80 text-lg transition-all hover:scale-105 active:scale-95 font-medium"
+                  className="h-12 rounded-full border border-[#e0c3fc]/20 bg-white/60 px-6 sm:px-8 text-[#1d1d1f] shadow-sm hover:bg-white/80 text-base sm:text-lg transition-all hover:scale-105 active:scale-95 font-medium"
                 >
                   who2meet 런칭 알림 받기
                 </Button>
@@ -479,7 +479,7 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
               <div className="flex-1">
                 <h3
                   data-testid="text-feature1-title"
-                  className="text-lg font-semibold tracking-tight text-black"
+                  className="text-base sm:text-lg font-semibold tracking-tight text-black"
                 >
                   기능 1. 역할 우선순위 설정
                 </h3>
@@ -558,7 +558,7 @@ function Solution({ onOpenModal }: { onOpenModal: () => void }) {
               <div className="flex-1">
                 <h3
                   data-testid="text-feature2-title"
-                  className="text-lg font-semibold tracking-tight text-black"
+                  className="text-base sm:text-lg font-semibold tracking-tight text-black"
                 >
                   기능 2. 관심 키워드 선택
                 </h3>
