@@ -311,13 +311,13 @@ function Hero({ onOpenModal }: { onOpenModal: () => void }) {
 
               <p
                 data-testid="text-hero-subtitle"
-                className="mt-8 max-w-xl mx-auto text-pretty text-lg leading-relaxed text-[#86868b] md:text-xl"
+                className="mt-8 max-w-xl mx-auto text-pretty text-lg leading-[1.8] text-[#86868b] md:text-xl"
               >
                 팀의 성패는 시작 단계에서 결정됩니다.<br />
                 who2meet은 최적의 팀원과 함께 할 수 있도록 해줍니다.
               </p>
 
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center justify-center">
+              <div className="mt-14 flex flex-col gap-3 sm:flex-row sm:items-center justify-center">
                 <a
                   data-testid="link-demo-external"
                   href="https://jongwyi.github.io/who-to-v2/"
