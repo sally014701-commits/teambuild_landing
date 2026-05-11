@@ -23,6 +23,7 @@ export default defineConfig({
         ]
       : []),
   ],
+  base: "/teambuild_landing/",
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
